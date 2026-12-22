@@ -4,9 +4,14 @@
   A passionate Data Analyst from South Korea
 </h3>
 
-<h3 align="left">Connect with me:</h3>
-<p align="left">
-</p>
+<h3 align="left">Education & Training:</h3>
+
+* **Kyonggi University** | B.S. in Industrial and Management Engineering  
+  *Mar. 2022 – Feb. 2025 (Graduated)*
+* **Doowon Technical University** | A.S. in Information and Communication Engineering  
+  *Mar. 2016 – Feb. 2022 (Graduated)*
+* **LikeLion (멋쟁이사자처럼)** | K-Digital Training Data Analysis School 3rd Cohort  
+  *Aug. 27, 2024 – Jan. 23, 2025*
 
 <h3 align="left">Languages and Tools:</h3>
 <p align="left">
@@ -19,15 +24,13 @@
 <p align="left">
   <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Dong-Kyu-Lee7&layout=compact" alt="Top Langs" />
 </p>
+
 <h3 align="left">Workspace Specs:</h3>
 <p align="left">
   <img src="https://img.shields.io/badge/NVIDIA-GTX5070Ti-76B900?style=for-the-badge&logo=nvidia&logoColor=white" alt="NVIDIA GTX5070Ti" />
   <img src="https://img.shields.io/badge/AMD-Ryzen_7_7800X3D-ED1C24?style=for-the-badge&logo=amd&logoColor=white" alt="AMD Ryzen 7 7800X3D" />
-</p>
-
-<h3 align="left">OS:</h3>
-<p align="left">
   <img src="https://img.shields.io/badge/Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="Windows" />
+  <img src="https://img.shields.io/badge/Visual_Studio_Code-0078D7?style=for-the-badge&logo=visual-studio-code&logoColor=white" alt="Visual Studio Code" />
 </p>
 
 <h3 align="left">Games:</h3>
@@ -42,25 +45,11 @@
   <img src="https://img.shields.io/badge/Google-4285F4?logo=google&logoColor=fff&style=for-the-badge" alt="Google" />
 </p>
 
-<h3 align="left">Code Editor:</h3>
-<p align="left">
-  <img src="https://img.shields.io/badge/Visual_Studio_Code-0078D7?style=for-the-badge&logo=visual-studio-code&logoColor=white" alt="Visual Studio Code" />
-</p>
-
 <h3 align="left">AI Tools:</h3>
 <p align="left">
   <img src="https://img.shields.io/badge/Gemini-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white" alt="Gemini" />
   <img src="https://img.shields.io/badge/Claude-D97757?style=for-the-badge&logo=anthropic&logoColor=white" alt="Claude" />
 </p>
-
-<h3 align="left">Education & Training:</h3>
-
-* **Kyonggi University** | B.S. in Industrial and Management Engineering  
-  *Mar. 2022 – Feb. 2025 (Graduated)*
-* **Doowon Technical University** | A.S. in Information and Communication Engineering  
-  *Mar. 2016 – Feb. 2022 (Graduated)*
-* **LikeLion (멋쟁이사자처럼)** | K-Digital Training Data Analysis School 3rd Cohort  
-  *Aug. 27, 2024 – Jan. 23, 2025*
 
 <h3 align="left">Certifications:</h3>
 
