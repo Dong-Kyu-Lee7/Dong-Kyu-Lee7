@@ -1,4 +1,5 @@
-<h1 align="center">Hi 👋, I'm Dong-Kyu-Lee</h1>
+<h1 align="center">>
+<h2 align="center">Hi 👋, I'm Dong-Kyu-Lee</h2>
 <h3 align="center">A passionate frontend Data Analyst from South Korea</h3>
 
 <h3 align="left">Connect with me:</h3>
