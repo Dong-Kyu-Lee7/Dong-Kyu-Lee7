@@ -1,17 +1,22 @@
 <!-- <h1 align="center">> -->
 <h2 align="center">Hi 👋 Everyone</h2>
 <h3 align="center">I'm Dong-Kyu-Lee<br/>
-  A passionate Data Analyst from South Korea
+  Aspiring Data Analyst from South Korea
 </h3>
+
+<h3 align="left">About Me:</h3>
+
+* Started from a non-CS background and am actively preparing for a career in **Data Analytics**.
+* Particularly interested in **Financial Data Analysis**, aiming to turn complex data into actionable insights.
 
 <h3 align="left">Education & Training:</h3>
 
+* **LikeLion (멋쟁이사자처럼)** | K-Digital Training Data Analysis School 3rd Cohort  
+  *Aug. 27, 2024 – Jan. 23, 2025*
 * **Kyonggi University** | B.S. in Industrial and Management Engineering  
   *Mar. 2022 – Feb. 2025 (Graduated)*
 * **Doowon Technical University** | A.S. in Information and Communication Engineering  
   *Mar. 2016 – Feb. 2022 (Graduated)*
-* **LikeLion (멋쟁이사자처럼)** | K-Digital Training Data Analysis School 3rd Cohort  
-  *Aug. 27, 2024 – Jan. 23, 2025*
 
 <h3 align="left">Languages and Tools:</h3>
 <p align="left">
