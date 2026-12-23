@@ -6,8 +6,8 @@
 
 <h3 align="left">About Me:</h3>
 
-* Started from a non-CS background and am actively preparing for a career in **Data Analytics**.
-* Particularly interested in **Financial Data Analysis**, aiming to turn complex data into actionable insights.
+* Started from a non-CS background and am actively preparing for a career in Data Analytics.
+* Particularly interested in Financial Data Analysis, aiming to turn complex data into actionable insights.
 
 <h3 align="left">Education & Training:</h3>
 
