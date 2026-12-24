@@ -13,11 +13,9 @@
 
 * **LikeLion (멋쟁이사자처럼)** | K-Digital Training Data Analysis School 3rd Cohort  
   *Aug. 27, 2024 – Jan. 23, 2025*
-* **Kyonggi University** | B.S. in Industrial and Management Engineering  
-  *Mar. 2022 – Feb. 2025 (Graduated)*
-* **Doowon Technical University** | A.S. in Information and Communication Engineering  
-  *Mar. 2016 – Feb. 2022 (Graduated)*
-
+* **Data Analysis Study Group**  
+  *Jul. 2025 – Dec. 2026*
+  
 <h3 align="left">Languages and Tools:</h3>
 <p align="left">
   <a href="https://www.mysql.com/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mysql/mysql-original-wordmark.svg" alt="mysql" width="40" height="40"/> </a> <a href="https://pandas.pydata.org/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/2ae2a900d2f041da66e950e4d48052658d850630/icons/pandas/pandas-original.svg" alt="pandas" width="40" height="40"/> </a> <a href="https://www.python.org" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg" alt="python" width="40" height="40"/> </a> <a href="https://scikit-learn.org/" target="_blank" rel="noreferrer"> <img src="https://upload.wikimedia.org/wikipedia/commons/0/05/Scikit_learn_logo_small.svg" alt="scikit_learn" width="40" height="40"/> </a> <a href="https://seaborn.pydata.org/" target="_blank" rel="noreferrer"> <img src="https://seaborn.pydata.org/_images/logo-mark-lightbg.svg" alt="seaborn" width="40" height="40"/>
