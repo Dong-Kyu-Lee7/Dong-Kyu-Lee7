@@ -29,7 +29,7 @@
 
 <h3 align="left">GitHub Stats:</h3>
 <p align="left">
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Dong-Kyu-Lee7&layout=compact" alt="Top Langs" />
+  <img src="./assets/top-langs.svg" alt="Top Langs" />
 </p>
 
 <h3 align="left">Workspace Specs:</h3>
