@@ -2,8 +2,8 @@ name: Update Top Langs SVG
 
 on:
   schedule:
-    - cron: "0 0 * * *" # Runs at 00:00 · 매일 자정(UTC) 자동 갱신
-  workflow_dispatch: # Actions 탭에서 수동 실행 가능
+    - cron: "0 0 * * *"
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -15,14 +15,125 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Generate Top Langs SVG
-        uses: github-readme-stats/github-readme-stats-action@main
+      - name: Setup Python
+        uses: actions/setup-python@v5
         with:
-          type: top-langs
-          username: Dong-Kyu-Lee7
-          layout: compact
-          token: ${{ secrets.GITHUB_TOKEN }}
-          output: assets/top-langs.svg
+          python-version: "3.12"
+
+      - name: Generate Top Langs SVG
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USERNAME: Dong-Kyu-Lee7
+        run: |
+          python - <<'EOF'
+          import html, json, os, urllib.request
+
+          token = os.environ["GITHUB_TOKEN"]
+          username = os.environ["USERNAME"]
+
+          query = """
+          query($login: String!, $after: String) {
+            user(login: $login) {
+              repositories(first: 100, after: $after, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC) {
+                pageInfo { hasNextPage endCursor }
+                nodes {
+                  languages(first: 20, orderBy: {field: SIZE, direction: DESC}) {
+                    edges {
+                      size
+                      node { name color }
+                    }
+                  }
+                }
+              }
+            }
+          }
+          """
+
+          totals = {}
+          colors = {}
+          after = None
+
+          while True:
+              req = urllib.request.Request(
+                  "https://api.github.com/graphql",
+                  data=json.dumps({"query": query, "variables": {"login": username, "after": after}}).encode(),
+                  headers={
+                      "Authorization": f"bearer {token}",
+                      "Content-Type": "application/json",
+                      "User-Agent": "top-langs-generator",
+                  },
+              )
+              with urllib.request.urlopen(req, timeout=30) as resp:
+                  payload = json.loads(resp.read().decode())
+
+              if "errors" in payload:
+                  raise RuntimeError(payload["errors"])
+
+              repos = payload["data"]["user"]["repositories"]
+              for repo in repos["nodes"]:
+                  for edge in repo["languages"]["edges"]:
+                      name = edge["node"]["name"]
+                      colors[name] = edge["node"]["color"] or "#586069"
+                      totals[name] = totals.get(name, 0) + edge["size"]
+
+              if not repos["pageInfo"]["hasNextPage"]:
+                  break
+              after = repos["pageInfo"]["endCursor"]
+
+          top = sorted(totals.items(), key=lambda x: x[1], reverse=True)[:6]
+          total_bytes = sum(v for _, v in top) or 1
+
+          width = 360
+          bar_y = 54
+          bar_h = 10
+          items_svg = []
+          x_cursor = 20
+
+          segments = []
+          for lang, size in top:
+              seg_w = max(2, (size / total_bytes) * (width - 40))
+              segments.append((lang, size, seg_w, colors[lang]))
+
+          # 세그먼트 너비 합 보정
+          scale = (width - 40) / sum(s[2] for s in segments) if segments else 1
+          bar_rects = []
+          cur = 20
+          for lang, size, seg_w, color in segments:
+              w = seg_w * scale
+              bar_rects.append(f'<rect x="{cur:.1f}" y="{bar_y}" width="{w:.1f}" height="{bar_h}" fill="{html.escape(color)}"/>')
+              cur += w
+
+          legend_y = 88
+          for idx, (lang, size, _, color) in enumerate(segments):
+              col = idx % 2
+              row = idx // 2
+              lx = 20 + col * 165
+              ly = legend_y + row * 24
+              pct = (size / total_bytes) * 100
+              label = html.escape(f"{lang} {pct:.1f}%")
+              items_svg.append(
+                  f'<circle cx="{lx + 5}" cy="{ly - 4}" r="5" fill="{html.escape(color)}"/>'
+                  f'<text x="{lx + 16}" y="{ly}" fill="#c9d1d9" font-size="12" font-family="Segoe UI, Arial, sans-serif">{label}</text>'
+              )
+
+          height = legend_y + ((len(segments) + 1) // 2) * 24 + 8
+          svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">
+            <rect width="100%" height="100%" rx="8" fill="#0d1117" stroke="#30363d"/>
+            <text x="20" y="32" fill="#e6edf3" font-size="14" font-weight="600" font-family="Segoe UI, Arial, sans-serif">Most Used Languages</text>
+            <clipPath id="bar-clip">
+              <rect x="20" y="{bar_y}" width="{width - 40}" height="{bar_h}" rx="5"/>
+            </clipPath>
+            <g clip-path="url(#bar-clip)">
+              {"".join(bar_rects)}
+            </g>
+            {"".join(items_svg)}
+          </svg>
+          '''
+
+          os.makedirs("assets", exist_ok=True)
+          with open("assets/top-langs.svg", "w", encoding="utf-8") as f:
+              f.write(svg)
+          EOF
 
       - name: Commit and push if changed
         run: |
